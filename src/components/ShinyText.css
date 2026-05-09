@@ -1,0 +1,8 @@
+.shiny-text {
+\tdisplay: inline-block;
+\tbackground-size: 200% auto;
+\t-webkit-background-clip: text;
+\tbackground-clip: text;
+\t-webkit-text-fill-color: transparent;
+}
+

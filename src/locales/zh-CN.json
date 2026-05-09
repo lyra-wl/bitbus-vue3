@@ -1,0 +1,100 @@
+{
+	"language": {
+		"ariaTrigger": "语言",
+		"ariaList": "选择语言"
+	},
+	"meta": {
+		"title": "BitBus — BTC 与 TBC 的 C2C 原子互换市场"
+	},
+	"nav": {
+		"brandAria": "BitBus 首页",
+		"primaryAria": "主导航",
+		"c2c": "C2C",
+		"orderTicket": "挂单",
+		"orders": "订单",
+		"connect": "连接钱包",
+		"download": "下载"
+	},
+	"hero": {
+		"titleLine1": "面向 BTC 与 TBC 的",
+		"titleLine2": "C2C 原子互换市场",
+		"subtitle": "创建挂单、接受交易，并通过基于 HTLC 的执行完成跨链互换，全程无需将资产托管给平台。",
+		"launchApp": "打开应用",
+		"watchTrade": "观看交易演示"
+	},
+	"intro": {
+		"line1": "BitBus 将 BTC 与 TBC",
+		"line2": "带入 C2C 原子互换市场。"
+	},
+	"selling": {
+		"title": "核心卖点"
+	},
+	"sellingPoints": [
+		"资产始终处于密码学互换约束之下，而非平台托管。",
+		"进度同步与订单管理",
+		"非托管交易",
+		"双链支持",
+		"状态可恢复"
+	],
+	"users": {
+		"title": "谁在使用 BitBus"
+	},
+	"audiences": [
+		{
+			"title": "DeFi 开发者",
+			"description": "封装 BTC，无需依赖跨链桥。"
+		},
+		{
+			"title": "BTC 持有者",
+			"description": "将部分 BTC 兑换为稳定币；资产在路径上始终不离开你的钱包。"
+		},
+		{
+			"title": "机构场外交易",
+			"description": "具备原子性的密码学证明；无 T+1 风险。"
+		},
+		{
+			"title": "交易所",
+			"description": "契合全球非托管方向。"
+		}
+	],
+	"faq": {
+		"title": "常见问题",
+		"questionLabel": "问题",
+		"answerLabel": "回答"
+	},
+	"faqs": [
+		{
+			"question": "BitBus 与跨链桥有何不同？",
+			"answer": "跨链桥会托管你的资产并发行包装型 IOU。BitBus 从不接触你的资产；交易由两条链上的两段脚本强制执行——而非任何运营商。"
+		},
+		{
+			"question": "费用是多少？",
+			"answer": "你需要支付两笔链上网络费——一笔在 BTC，一笔在 TBC。TBC 侧 Gas 低于每笔 0.0002 美元；BTC 费用以当日内存池报价为准。BitBus 协议在此阶段不收取协议费。（如有变更以文档为准。）"
+		},
+		{
+			"question": "需要哪种钱包？",
+			"answer": "你日常用于发送 BTC 的标准 BTC 钱包，以及兼容 TBC、用于接收稳定币的钱包。dApp 会逐步引导连接——无需手动添加链，也无需特殊助记词。"
+		},
+		{
+			"question": "我需要信任对手方吗？",
+			"answer": "协议只允许两种结果：交易原子完成，或双方超时退款。不存在对手方带走你 BTC 的路径。流动性通过集成 BitBus SDK 的做市商提供；若没有匹配规模的对手方，订单将排队等待。"
+		},
+		{
+			"question": "「三十秒」是怎么来的？",
+			"answer": "指四个步骤的往返：在 BTC 锁定、在 TBC 锁定、揭示、赎回。TBC 约 0.2 秒确认与 13000+ TPS 让整段流程像刷卡一样快。"
+		},
+		{
+			"question": "如果出问题怎么办？",
+			"answer": "时间到期会退款。每个 HTLC 都有截止时间；若未在规定时间内完成，双方会自动取回各自资产。在正常运行下，最坏情况是较慢的退款。与所有区块链一样，严重重组或实现缺陷属于例外情形——已知边界见安全披露。"
+		}
+	],
+	"footer": {
+		"brandAria": "BitBus 首页",
+		"tagline": "面向 BTC 与 TBC 的 C2C 原子互换市场",
+		"stayConnected": "保持联系",
+		"support": "支持",
+		"faqLink": "常见问题",
+		"contact": "联系我们",
+		"socialAria": "社交媒体链接"
+	}
+}

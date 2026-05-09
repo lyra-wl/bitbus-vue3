@@ -1,0 +1,100 @@
+{
+	"language": {
+		"ariaTrigger": "Language",
+		"ariaList": "Choose language"
+	},
+	"meta": {
+		"title": "BitBus — C2C Atomic Swap Marketplace"
+	},
+	"nav": {
+		"brandAria": "BitBus home",
+		"primaryAria": "Primary navigation",
+		"c2c": "C2C",
+		"orderTicket": "Order ticket",
+		"orders": "Orders",
+		"connect": "Connect",
+		"download": "Download"
+	},
+	"hero": {
+		"titleLine1": "A C2C Atomic Swap Marketplace",
+		"titleLine2": "for BTC and TBC",
+		"subtitle": "Create listings, accept trades, and complete cross-chain swaps through HTLC-based execution without handing custody of assets to the platform.",
+		"launchApp": "Launch App",
+		"watchTrade": "Watch a trade"
+	},
+	"intro": {
+		"line1": "BitBus brings BTC and TBC",
+		"line2": "into a C2C atomic-swap marketplace."
+	},
+	"selling": {
+		"title": "core selling point"
+	},
+	"sellingPoints": [
+		"Assets stay under cryptographic swap conditions instead of platform custody.",
+		"Progress synchronization and order management",
+		"Unmanaged exchange",
+		"Dual-chain support",
+		"The state can be restored"
+	],
+	"users": {
+		"title": "Who is using BitBus"
+	},
+	"audiences": [
+		{
+			"title": "DeFi Builders",
+			"description": "wrapped BTC. no bridge dependency."
+		},
+		{
+			"title": "BTC Holders",
+			"description": "convert part of your BTC into stablecoin. The asset never leaves your wallet on the way there."
+		},
+		{
+			"title": "Institutional OTC",
+			"description": "with cryptographic proof of atomicity. No T+1 risk."
+		},
+		{
+			"title": "Exchanges",
+			"description": "match the global no-custody direction."
+		}
+	],
+	"faq": {
+		"title": "FAQ",
+		"questionLabel": "Question",
+		"answerLabel": "Answer"
+	},
+	"faqs": [
+		{
+			"question": "How is BitBus different from a cross-chain bridge?",
+			"answer": "Bridges hold your asset and issue a wrapped IOU. BitBus never touches your asset. The trade is enforced by two scripts on two chains - not by any operator."
+		},
+		{
+			"question": "How much does it cost?",
+			"answer": "You pay two on-chain network fees - one on BTC, one on TBC. TBC gas is under $0.0002 per transaction; BTC fees are whatever the BTC mempool quotes that day. BitBus itself does not take a protocol fee at this stage. (Subject to change - see Docs.)"
+		},
+		{
+			"question": "What wallet do I need?",
+			"answer": "A standard BTC wallet you already use for sending BTC, plus a TBC-compatible wallet for receiving the stablecoin. The dApp will guide the connection step-by-step - no new chain to add manually, no special seed phrase."
+		},
+		{
+			"question": "Do I need to trust the counterparty?",
+			"answer": "The protocol only allows two outcomes: the trade completes atomically, or both sides time out and refund. There is no path where the counterparty walks off with your BTC. Liquidity comes from market makers integrated through the BitBus SDK; if no counterparty is available for your size, your order simply waits."
+		},
+		{
+			"question": "Where does \"thirty seconds\" come from?",
+			"answer": "It's the round-trip of four steps: lock on BTC, lock on TBC, reveal, redeem. TBC's 0.2-second finality and 13,000+ TPS make the round-trip feel like a card swipe."
+		},
+		{
+			"question": "What if something goes wrong?",
+			"answer": "Time refunds you. Each HTLC has a deadline. If the trade fails to complete in time, both sides automatically reclaim their original asset. In normal protocol operation, the worst case is a slow refund. Like every blockchain, severe network reorganizations or implementation bugs are exceptions - known boundaries are published in the Security Disclosure."
+		}
+	],
+	"footer": {
+		"brandAria": "BitBus home",
+		"tagline": "A C2C Atomic Swap Marketplace for BTC and TBC",
+		"stayConnected": "Stay Connected",
+		"support": "Support",
+		"faqLink": "FAQ",
+		"contact": "Contact Us",
+		"socialAria": "Social links"
+	}
+}

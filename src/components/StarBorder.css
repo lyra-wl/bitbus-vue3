@@ -1,0 +1,45 @@
+.star-border-container {
+	display: block;
+	position: relative;
+	border-radius: inherit;
+	overflow: hidden;
+}
+
+.sb-svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.sb-base,
+.sb-highlight {
+	fill: none;
+	vector-effect: non-scaling-stroke;
+	stroke-width: var(--sb-thickness, 2px);
+}
+
+.sb-base {
+	stroke: rgba(255, 255, 255, 0.25);
+}
+
+.sb-highlight {
+	stroke: var(--sb-color, rgba(255, 255, 255, 1));
+	stroke-linecap: round;
+	filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55))
+		drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
+	animation: sb-dash var(--sb-speed, 3s) linear infinite;
+}
+
+@keyframes sb-dash {
+	0% {
+		stroke-dashoffset: 0;
+		opacity: 0.9;
+	}
+	100% {
+		stroke-dashoffset: -100;
+		opacity: 0.9;
+	}
+}

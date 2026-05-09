@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1111</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="24" height="24" rx="3.20000005"></rect>
+    </defs>
+    <g id="web" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1" transform="translate(-605, -5824)">
+            <g id="编组" transform="translate(605, 5768)">
+                <g id="1111" transform="translate(0, 56)">
+                    <rect id="矩形-5" fill="#FFFFFF" x="0" y="0" width="30" height="30" rx="8"></rect>
+                    <g id="形状结合" transform="translate(3, 3)">
+                        <mask id="mask-2" fill="white">
+                            <use xlink:href="#path-1"></use>
+                        </mask>
+                        <g id="蒙版"></g>
+                        <path d="M8.09619551,3.12036953 L12.5976498,8.8783617 L17.6598448,3.12036953 L20.0653598,3.12036953 L13.639636,10.318394 L21.5646573,20.5278354 L15.5787218,20.5278354 L10.777522,14.1683576 L5.06568832,20.5278354 L2.70747161,20.5278354 L9.60446835,12.7582429 L2.09359161,3.12036953 L8.09619551,3.12036953 Z M7.43151281,4.95710561 L5.70152982,4.95710561 L16.2576125,18.5718252 L17.9575917,18.5718252 L7.43151281,4.95710561 Z" fill="#000000" mask="url(#mask-2)"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
