@@ -135,12 +135,21 @@ function setup() {
 	const container = containerRef.value;
 	if (!container) return;
 
-	const renderer = new Renderer({
-		dpr: props.pixelRatio,
-		depth: false,
-		alpha: true,
-		webgl: 1,
-	});
+	let renderer: Renderer;
+	try {
+		renderer = new Renderer({
+			dpr: props.pixelRatio,
+			depth: false,
+			alpha: true,
+			webgl: 1,
+		});
+	} catch {
+		console.warn(
+			"[Particles] WebGL context unavailable; hero background particles disabled.",
+		);
+		return;
+	}
+
 	const gl = renderer.gl;
 	container.appendChild(gl.canvas);
 	gl.clearColor(0, 0, 0, 0);

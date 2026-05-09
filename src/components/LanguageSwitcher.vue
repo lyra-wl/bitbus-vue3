@@ -148,4 +148,26 @@ watch(locale, syncDocument);
 	background: transparent;
 	color: #fff;
 }
+
+@media (max-width: 720px) {
+	.lang-switcher,
+	.lang-trigger {
+		width: 100%;
+	}
+
+	.lang-trigger {
+		min-height: 46px;
+		padding-inline: 18px;
+		font-size: 15px;
+	}
+
+	.lang-menu {
+		border-radius: 16px;
+	}
+
+	.lang-option {
+		padding: 11px 18px;
+		font-size: 15px;
+	}
+}
 </style>
