@@ -102,7 +102,12 @@
 						target="_blank"
 						rel="noopener noreferrer"
 					>{{ t("hero.launchApp") }}</a>
-					<a class="outline-button" href="#trade">{{ t("hero.watchTrade") }}</a>
+					<a
+						class="outline-button"
+						href="https://bitbus.net/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>{{ t("hero.watchTrade") }}</a>
 				</div>
 			</div>
 
@@ -188,13 +193,17 @@
 					class="faq-item"
 				>
 					<div class="question-row">
-						<span class="label-chip dark" aria-hidden="true"></span>
-						<strong>{{ t("faq.questionLabel") }}</strong>
+						<div class="qa-label">
+							<span class="label-chip dark" aria-hidden="true"></span>
+							<strong>{{ t("faq.questionLabel") }}</strong>
+						</div>
 						<p>{{ item.question }}</p>
 					</div>
 					<div class="answer-row">
-						<span class="label-chip light" aria-hidden="true"></span>
-						<strong>{{ t("faq.answerLabel") }}</strong>
+						<div class="qa-label">
+							<span class="label-chip light" aria-hidden="true"></span>
+							<strong>{{ t("faq.answerLabel") }}</strong>
+						</div>
 						<p>{{ item.answer }}</p>
 					</div>
 				</article>
@@ -693,33 +702,36 @@ const socials = [
 	position: relative;
 	z-index: 1;
 	width: min(1030px, 100%);
-	margin: 290px auto 0;
+	margin: 324px auto 0;
 	text-align: center;
 }
 
 .hero-copy h1 {
-	margin: 0;
-	max-width: 1030px;
+	display: block;
+	width: min(1030px, 100%);
+	margin: 0 auto;
 	min-height: 116px;
-	font-size: clamp(44px, 4.9vw, 70px);
+	font-size: 48px;
 	font-style: italic;
 	font-weight: 900;
 	line-height: 1.12;
+	text-align: center;
 }
 
 .hero-title-line {
 	display: block;
+	width: 100%;
 }
 
 .hero-title-line-1 {
-	white-space: nowrap;
+	white-space: normal;
 }
 
 .hero-copy p {
 	width: min(880px, 100%);
 	margin: 34px auto 0;
 	color: rgba(255, 255, 255, 0.92);
-	font-size: clamp(16px, 1.45vw, 22px);
+	font-size: 16px;
 	font-weight: 600;
 	line-height: 1.45;
 }
@@ -733,6 +745,10 @@ const socials = [
 
 .outline-button {
 	min-width: 170px;
+}
+
+.hero-buttons .outline-button {
+	font-size: 14px;
 }
 
 .intro-panel {
@@ -770,7 +786,7 @@ const socials = [
 	background-position: 160% center;
 	-webkit-background-clip: text;
 	background-clip: text;
-	font-size: clamp(28px, 3.1vw, 44px);
+	font-size: 28px;
 	font-style: italic;
 	font-weight: 900;
 	-webkit-text-fill-color: transparent;
@@ -801,7 +817,7 @@ const socials = [
 	justify-content: center;
 	gap: clamp(8px, 1.6vw, 22px);
 	margin: 0 auto;
-	font-size: clamp(34px, 4vw, 54px);
+	font-size: 40px;
 	font-style: italic;
 	font-weight: 900;
 	line-height: 1.15;
@@ -1013,6 +1029,7 @@ const socials = [
 
 .selling-text {
 	display: inline-block;
+	font-size: 28px;
 	transition:
 		color 180ms ease,
 		text-shadow 180ms ease;
@@ -1087,27 +1104,35 @@ const socials = [
 	width: min(1700px, 100%);
 	margin: 118px auto 0;
 	align-items: center;
+	justify-items: center;
 }
 
 .audience-card {
 	--audience-y: 0px;
 	--audience-rotate: -9deg;
 	--audience-scale: 1;
+	--audience-inner-gap: 30px;
+	--audience-padding-y: 38px;
+	--audience-padding-x: 34px;
 	position: relative;
 	z-index: 1;
 	display: flex;
 	box-sizing: border-box;
-	width: 100%;
-	height: clamp(224px, 15vw, 274px);
+	width: min(100%, 431px);
+	height: clamp(254px, 16.6vw, 282px);
+	min-height: 0;
+	aspect-ratio: 431 / 254;
 	flex-direction: column;
-	justify-content: center;
-	padding: 34px 34px;
+	justify-content: flex-start;
+	gap: var(--audience-inner-gap);
+	padding: var(--audience-padding-y) var(--audience-padding-x);
 	border-radius: 30px;
 	background: #0b0f18;
 	border: 1px solid rgba(0, 0, 0, 0.08);
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
 	color: #fff;
 	text-align: center;
+	overflow: hidden;
 	transform: translateY(var(--audience-y)) rotate(var(--audience-rotate))
 		scale(var(--audience-scale));
 	transition:
@@ -1138,11 +1163,18 @@ const socials = [
 }
 
 .audience-card h3 {
-	margin: 0 0 28px;
+	margin: 0;
+	display: flex;
+	width: 100%;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 6px;
 	color: rgba(255, 255, 255, 0.96);
-	font-size: clamp(25px, 2.2vw, 34px);
+	font-size: 28px;
 	font-style: italic;
 	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
 	text-shadow:
 		0 0 16px rgba(255, 255, 255, 0.2),
 		0 0 34px rgba(255, 255, 255, 0.1);
@@ -1153,9 +1185,12 @@ const socials = [
 
 .audience-card p {
 	margin: 0;
+	width: 100%;
+	padding: 0;
+	box-sizing: border-box;
 	color: rgba(255, 255, 255, 0.34);
-	font-size: clamp(18px, 1.45vw, 24px);
-	line-height: 1.42;
+	font-size: 20px;
+	line-height: 1.36;
 	transition: color 180ms ease;
 }
 
@@ -1174,10 +1209,10 @@ const socials = [
 	position: absolute;
 	right: 0;
 	left: 0;
-	top: clamp(460px, 33vw, 585px);
+	top: 585px;
 	z-index: 0;
 	width: 100%;
-	height: clamp(150px, 12vw, 230px);
+	height: 230px;
 	overflow: visible;
 }
 
@@ -1197,14 +1232,45 @@ const socials = [
 	stroke-width: 4.2;
 }
 
+@media (min-width: 721px) and (max-width: 1500px) {
+	.users-section {
+		padding-right: clamp(20px, 5vw, 76px);
+		padding-left: clamp(20px, 5vw, 76px);
+	}
+
+	.audience-grid {
+		gap: clamp(18px, 2.5vw, 34px);
+	}
+
+	.audience-card {
+		--audience-inner-gap: clamp(8px, 1.1vw, 16px);
+		--audience-padding-y: clamp(26px, 2.1vw, 34px);
+		--audience-padding-x: clamp(14px, 1.8vw, 26px);
+		width: 100%;
+		height: clamp(254px, 18vw, 282px);
+		aspect-ratio: 431 / 254;
+	}
+
+	.audience-card h3 {
+		padding-top: clamp(0px, 0.35vw, 4px);
+		white-space: nowrap;
+	}
+
+	.audience-card p {
+		max-width: none;
+		line-height: 1.28;
+		text-wrap: balance;
+	}
+}
+
 .faq-section {
-	padding: 120px clamp(20px, 8vw, 180px) 130px;
+	padding: 267px clamp(20px, 8vw, 180px) 130px;
 	background: #fff;
 	color: #000;
 }
 
 .faq-list {
-	width: min(1300px, 100%);
+	width: min(1400px, 100%);
 	margin: 92px auto 0;
 }
 
@@ -1215,22 +1281,24 @@ const socials = [
 .question-row,
 .answer-row {
 	display: grid;
-	grid-template-columns: auto 226px 1fr;
+	grid-template-columns: 226px 1fr;
 	align-items: center;
-	gap: 18px;
+	column-gap: 0;
 	border-radius: 32px;
 }
 
 .question-row {
-	width: calc(100% - 120px);
-	margin-right: 120px;
+	width: calc(100% - 100px);
+	max-width: 1300px;
+	margin: 0 100px 0 0;
 	padding: 46px 52px;
 	background: #f5f5f5;
 }
 
 .answer-row {
-	width: calc(100% - 120px);
-	margin: 46px 0 0 120px;
+	width: calc(100% - 100px);
+	max-width: 1300px;
+	margin: 46px 0 0 100px;
 	padding: 46px 52px;
 	background: #0c182e;
 	color: #fff;
@@ -1241,6 +1309,12 @@ const socials = [
 	font-size: 24px;
 	font-style: italic;
 	font-weight: 900;
+}
+
+.qa-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 18px;
 }
 
 .question-row p,
@@ -1306,35 +1380,49 @@ const socials = [
 }
 
 .footer-brand {
+	width: min(1300px, 100%);
+	margin-inline: auto;
 	justify-content: center;
 	font-size: 36px;
 }
 
 .footer-logo {
-	width: min(380px, 90vw);
-	height: auto;
+	width: 210px;
+	height: 100px;
 	display: block;
+	object-fit: contain;
 }
 
 .site-footer > p {
+	width: min(1300px, 100%);
 	margin: 58px auto 0;
 	color: rgba(255, 255, 255, 0.86);
-	font-size: clamp(20px, 2vw, 28px);
+	font-size: 20px;
 }
 
 .footer-links {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 360px));
-	justify-content: center;
-	gap: 90px;
-	margin-top: 96px;
+	width: fit-content;
+	max-width: 100%;
+	grid-template-columns: max-content max-content;
+	align-items: start;
+	column-gap: 249px;
+	row-gap: 0;
+	margin: 96px auto 0;
 	text-align: left;
 }
 
+.footer-links > div {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
 .footer-links h2 {
-	margin: 0 0 38px;
-	font-size: 24px;
+	margin: 0 0 30px;
+	font-size: 20px;
 	font-weight: 500;
+	line-height: 1.2;
 }
 
 .social-list,
@@ -1342,6 +1430,7 @@ const socials = [
 	display: flex;
 	align-items: center;
 	gap: 30px;
+	min-height: 30px;
 }
 
 .social-list a {
@@ -1361,12 +1450,14 @@ const socials = [
 
 .support-links a {
 	color: rgba(255, 255, 255, 0.45);
-	font-size: 22px;
+	font-size: 20px;
 }
 
 @media (max-width: 720px) {
 	.hero-section {
-		padding-top: 28px;
+		min-height: auto;
+		padding: clamp(22px, 6.5vw, 28px) clamp(16px, 4.8vw, 20px)
+			clamp(88px, 22vw, 150px);
 	}
 
 	.brand,
@@ -1382,20 +1473,20 @@ const socials = [
 	.pill-button,
 	.outline-button {
 		width: 100%;
-		min-height: 46px;
-		padding: 0 20px;
-		font-size: 15px;
+		min-height: 40px;
+		padding: 0 14px;
+		font-size: 13px;
 	}
 
 	.hero-buttons,
 	.header-actions,
 	.desktop-nav {
-		gap: 12px;
+		gap: clamp(9px, 2.8vw, 12px);
 	}
 
 	.site-header {
 		grid-template-columns: auto 1fr;
-		gap: 18px;
+		gap: clamp(14px, 4.2vw, 18px);
 	}
 
 	.brand {
@@ -1403,7 +1494,7 @@ const socials = [
 	}
 
 	.header-logo {
-		height: clamp(42px, 11vw, 54px);
+		height: clamp(42px, 12.6vw, 54px);
 	}
 
 	.desktop-nav {
@@ -1457,11 +1548,12 @@ const socials = [
 	}
 
 	.hero-copy {
-		margin-top: 110px;
+		margin-top: clamp(86px, 25.6vw, 110px);
 	}
 
 	.hero-copy h1 {
-		font-size: clamp(32px, 10vw, 40px);
+		font-size: clamp(31px, 9.3vw, 40px);
+		min-height: 0;
 	}
 
 	.hero-title-line-1 {
@@ -1469,58 +1561,100 @@ const socials = [
 	}
 
 	.hero-copy p {
-		font-size: clamp(14px, 4vw, 16px);
+		font-size: clamp(13px, 3.7vw, 16px);
 	}
 
 	.hero-buttons {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+		grid-template-columns: repeat(2, max-content);
+		justify-content: center;
+	}
+
+	.hero-buttons .outline-button {
+		width: auto;
+		min-width: clamp(132px, 39.5vw, 170px);
+		min-height: clamp(42px, 12.6vw, 54px);
+		padding: 0 clamp(23px, 7vw, 30px);
+		font-size: clamp(11px, 3.25vw, 14px);
 	}
 
 	.intro-panel {
-		flex-direction: column;
-		align-items: flex-start;
-		margin-top: 130px;
-		min-height: 214px;
-		padding: 34px clamp(20px, 6vw, 30px);
-		border-radius: 28px;
+		flex-direction: row;
+		align-items: center;
+		margin-top: clamp(102px, 30.2vw, 130px);
+		min-height: clamp(156px, 45vw, 194px);
+		padding: clamp(27px, 7.9vw, 34px) clamp(23px, 7vw, 30px);
+		border-radius: clamp(22px, 6.5vw, 28px);
 		background-image: url("../assets/背景@2x.png");
 		background-position: right center;
-		background-size: auto 74%;
+		background-size: auto 68%;
 	}
 
 	.intro-panel > div {
-		max-width: calc(100% - clamp(120px, 32vw, 150px));
+		max-width: calc(100% - clamp(118px, 32vw, 138px));
 	}
 
 	.intro-panel p {
-		font-size: clamp(17px, 5.2vw, 21px);
+		font-size: clamp(16px, 4.9vw, 21px);
 		line-height: 1.42;
 	}
 
 	.selling-section {
-		margin-top: 110px;
+		margin-top: clamp(86px, 25.6vw, 110px);
 	}
 
 	.section-title {
-		gap: 12px;
-		font-size: 32px;
+		gap: clamp(6px, 2vw, 9px);
+		font-size: clamp(24px, 7vw, 30px);
 	}
 
 	.section-title :deep(.title-beam) {
-		width: 34px;
-		height: 24px;
+		width: clamp(30px, 8vw, 36px);
+		height: clamp(18px, 5vw, 22px);
+		transform: none;
+	}
+
+	.section-title :deep(.title-beam-right) {
+		transform: none;
 	}
 
 	.section-title :deep(.title-beam)::before {
 		animation: none;
 		opacity: 0.96;
-		transform: translateY(-50%) translateX(calc(-100% - 14px));
+		left: 0;
+		right: auto;
+		width: clamp(13px, 3.6vw, 16px);
+		height: clamp(25px, 6.8vw, 30px);
+		border-radius: 8px;
+		transform: translateY(-50%);
 	}
 
 	.section-title :deep(.title-beam)::after {
 		animation: none;
-		opacity: 0.82;
+		left: clamp(8px, 2.2vw, 10px);
+		right: auto;
+		width: clamp(28px, 7.8vw, 34px);
+		height: clamp(18px, 5vw, 22px);
+		opacity: 0.78;
+		clip-path: polygon(0 4%, 100% 38%, 100% 62%, 0 96%);
+		transform: translateY(-50%) scaleX(1);
+	}
+
+	.section-title :deep(.title-beam-right)::before {
+		left: auto;
+		right: 0;
+	}
+
+	.section-title :deep(.title-beam-right)::after {
+		left: auto;
+		right: clamp(8px, 2.2vw, 10px);
+		background: linear-gradient(
+			270deg,
+			rgba(var(--title-beam-color), 0.58) 0%,
+			rgba(var(--title-beam-color), 0.24) 46%,
+			rgba(var(--title-beam-color), 0) 100%
+		);
+		clip-path: polygon(0 38%, 100% 4%, 100% 96%, 0 62%);
 		transform: translateY(-50%) scaleX(1);
 	}
 
@@ -1532,14 +1666,14 @@ const socials = [
 
 	.selling-grid,
 	.audience-grid {
-		gap: clamp(16px, 4.6vw, 22px);
-		margin-top: 56px;
+		gap: clamp(17px, 5.1vw, 22px);
+		margin-top: clamp(44px, 13vw, 56px);
 	}
 
 	.selling-card {
-		min-height: clamp(104px, 28vw, 122px);
-		border-radius: 24px;
-		font-size: clamp(18px, 5vw, 24px);
+		min-height: clamp(95px, 28.4vw, 122px);
+		border-radius: clamp(19px, 5.6vw, 24px);
+		font-size: clamp(19px, 5.6vw, 24px);
 		line-height: 1.45;
 		text-align: left;
 		transform: none;
@@ -1567,19 +1701,27 @@ const socials = [
 	}
 
 	.selling-content {
-		padding: clamp(22px, 6vw, 30px);
+		padding: clamp(23px, 7vw, 30px);
+	}
+
+	.selling-text {
+		font-size: clamp(19px, 5.6vw, 24px);
+		line-height: 1.45;
 	}
 
 	.users-section {
-		padding-top: 76px;
-		padding-bottom: 96px;
-		border-radius: 72px 72px 0 0;
+		padding-top: clamp(59px, 17.7vw, 76px);
+		padding-bottom: clamp(75px, 22.3vw, 96px);
+		border-radius: clamp(56px, 16.7vw, 72px) clamp(56px, 16.7vw, 72px) 0 0;
 	}
 
 	.audience-card {
-		min-height: 196px;
+		aspect-ratio: auto;
+		min-height: clamp(153px, 45.6vw, 196px);
 		height: auto;
-		padding: clamp(24px, 6vw, 30px);
+		--audience-padding-y: clamp(23px, 7vw, 30px);
+		--audience-padding-x: clamp(23px, 7vw, 30px);
+		--audience-inner-gap: clamp(11px, 3.3vw, 14px);
 		--audience-y: 0px;
 		--audience-rotate: 0deg;
 		--audience-scale: 1;
@@ -1594,12 +1736,15 @@ const socials = [
 	}
 
 	.audience-card h3 {
-		margin-bottom: 18px;
-		font-size: clamp(21px, 5.4vw, 28px);
+		min-height: 0;
+		margin-bottom: 0;
+		font-size: clamp(22px, 6.5vw, 28px);
 	}
 
 	.audience-card p {
-		font-size: clamp(15px, 4vw, 19px);
+		font-size: clamp(16px, 4.7vw, 20px);
+		padding: 0 clamp(9px, 2.6vw, 11px) clamp(19px, 5.6vw, 24px)
+			clamp(13px, 4vw, 17px);
 	}
 
 	.audience-orbit {
@@ -1607,47 +1752,47 @@ const socials = [
 	}
 
 	.faq-section {
-		padding-top: 78px;
+		padding-top: clamp(61px, 18.1vw, 78px);
 	}
 
 	.faq-list {
-		margin-top: 62px;
+		margin-top: clamp(48px, 14.4vw, 62px);
 	}
 
 	.faq-item + .faq-item {
-		margin-top: 42px;
+		margin-top: clamp(33px, 9.8vw, 42px);
 	}
 
 	.question-row,
 	.answer-row {
 		grid-template-columns: auto 1fr;
-		gap: 12px;
-		border-radius: 24px;
+		gap: clamp(9px, 2.8vw, 12px);
+		border-radius: clamp(19px, 5.6vw, 24px);
 	}
 
 	.question-row p,
 	.answer-row p {
 		grid-column: 1 / -1;
-		font-size: clamp(16px, 4.3vw, 20px);
+		font-size: clamp(16px, 4.7vw, 20px);
 		text-align: left;
 	}
 
 	.question-row strong,
 	.answer-row strong {
-		font-size: clamp(18px, 4.8vw, 22px);
+		font-size: clamp(17px, 5.1vw, 22px);
 	}
 
 	.question-row {
 		width: 100%;
 		margin-right: 0;
-		padding: clamp(22px, 6vw, 28px);
+		padding: clamp(22px, 6.5vw, 28px);
 	}
 
 	.answer-row {
 		width: 100%;
 		margin-left: 0;
 		min-height: 0;
-		padding: clamp(22px, 6vw, 28px);
+		padding: clamp(22px, 6.5vw, 28px);
 	}
 
 	.site-footer {
@@ -1661,9 +1806,57 @@ const socials = [
 		text-align: center;
 	}
 
+	.footer-links > div {
+		align-items: center;
+	}
+
 	.social-list,
 	.support-links {
 		justify-content: center;
+	}
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+	.audience-card {
+		aspect-ratio: 1 / 0.9;
+		--audience-padding-y: 38px;
+		--audience-padding-x: 18px;
+		--audience-inner-gap: 10px;
+		text-align: center;
+	}
+
+	.audience-card h3 {
+		justify-content: center;
+		padding-top: 0;
+		margin-bottom: 0;
+		font-size: 28px;
+		text-align: center;
+	}
+
+	.audience-card p {
+		font-size: 20px;
+		line-height: 1.35;
+		padding: 0 11px 24px;
+	}
+}
+
+@media (min-width: 981px) and (max-width: 1200px) {
+	.audience-card {
+		text-align: center;
+		--audience-padding-y: 38px;
+		--audience-padding-x: 20px;
+		--audience-inner-gap: 14px;
+	}
+
+	.audience-card h3 {
+		justify-content: center;
+		padding-top: 0;
+		text-align: center;
+	}
+
+	.audience-card p {
+		font-size: 20px;
+		line-height: 1.35;
 	}
 }
 
@@ -1685,9 +1878,35 @@ const socials = [
 		padding-inline: 16px;
 	}
 
+	.hero-copy {
+		margin-top: clamp(180px, 43vw, 324px);
+	}
+
+	.hero-copy h1 {
+		font-size: clamp(34px, 9.2vw, 48px);
+		line-height: 1.08;
+	}
+
+	.hero-copy p {
+		font-size: clamp(13px, 3.8vw, 16px);
+	}
+
 	.header-actions,
 	.hero-buttons {
 		grid-template-columns: 1fr;
+	}
+
+	.hero-buttons {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(8px, 2.6vw, 12px);
+	}
+
+	.hero-buttons .outline-button {
+		min-width: 0;
+		width: 100%;
+		min-height: clamp(40px, 10.8vw, 54px);
+		padding: 0 clamp(10px, 3vw, 18px);
+		font-size: clamp(12px, 3.2vw, 14px);
 	}
 
 	.mobile-header-menu {
@@ -1721,6 +1940,108 @@ const socials = [
 
 	.intro-panel p {
 		font-size: clamp(16px, 5vw, 19px);
+	}
+}
+
+@media (max-width: 360px) {
+	.hero-copy h1 {
+		font-size: clamp(30px, 8.6vw, 40px);
+	}
+
+	.hero-copy p {
+		font-size: 12px;
+	}
+
+	.section-title {
+		font-size: clamp(28px, 8.4vw, 34px);
+	}
+
+	.selling-card {
+		font-size: clamp(16px, 4.8vw, 22px);
+	}
+
+	.selling-text {
+		font-size: clamp(16px, 4.8vw, 22px);
+	}
+
+	.audience-card h3 {
+		font-size: clamp(22px, 6.2vw, 28px);
+	}
+
+	.audience-card p {
+		font-size: clamp(16px, 4.6vw, 20px);
+	}
+}
+
+@media (max-width: 375px) {
+	.hero-copy {
+		margin-top: 96px;
+	}
+
+	.hero-copy h1 {
+		font-size: 30px;
+		line-height: 1.05;
+	}
+
+	.hero-copy p {
+		font-size: 13px;
+		line-height: 1.35;
+	}
+
+	.hero-buttons .outline-button {
+		min-height: 54px;
+		padding: 0 18px;
+		font-size: 13px;
+	}
+
+	.intro-panel {
+		margin-top: 96px;
+		min-height: 170px;
+		padding: 20px 18px;
+		border-radius: 22px;
+		background-size: auto 58%;
+	}
+
+	.intro-panel > div {
+		max-width: calc(100% - 98px);
+	}
+
+	.intro-panel p {
+		font-size: 14px;
+		line-height: 1.28;
+	}
+
+	.section-title {
+		gap: 8px;
+		font-size: 24px;
+	}
+
+	.section-title :deep(.title-beam) {
+		width: 24px;
+		height: 18px;
+	}
+
+	.selling-section {
+		margin-top: 72px;
+	}
+
+	.selling-grid {
+		margin-top: 34px;
+		gap: 12px;
+	}
+
+	.selling-card {
+		min-height: 92px;
+		border-radius: 18px;
+	}
+
+	.selling-content {
+		padding: 16px 18px;
+	}
+
+	.selling-text {
+		font-size: 16px;
+		line-height: 1.35;
 	}
 }
 

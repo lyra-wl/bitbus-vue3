@@ -36,9 +36,16 @@ function syncLayout() {
 
 	shell.style.minHeight = "";
 
-	const w = window.innerWidth;
+	const w = Math.min(
+		window.innerWidth || Number.POSITIVE_INFINITY,
+		document.documentElement.clientWidth || Number.POSITIVE_INFINITY,
+		window.visualViewport?.width || Number.POSITIVE_INFINITY,
+	);
 
-	if (w <= MOBILE_BREAKPOINT) {
+	if (
+		w <= MOBILE_BREAKPOINT ||
+		window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches
+	) {
 		clearFluidStyles(inner);
 		inner.style.width = "100%";
 		shell.classList.remove("fluid-shell--scaled");
@@ -111,5 +118,20 @@ onUnmounted(() => {
 .fluid-inner {
 	min-height: 0;
 	flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+	.fluid-shell {
+		min-height: 0 !important;
+		overflow-x: hidden;
+	}
+
+	.fluid-inner {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin: 0 auto !important;
+		zoom: 1 !important;
+		transform: none !important;
+	}
 }
 </style>
